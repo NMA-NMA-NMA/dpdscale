@@ -40,6 +40,6 @@ Nirian Martín, Complutense University of Madrid.
 \references{
 Martín, N. (2026). The scale of the response in minimum density power
 divergence estimation for log-location-scale regression models. Preprint,
-Zenodo. \doi{10.5281/zenodo.NNNNNNNN}
+Zenodo. \doi{10.5281/zenodo.24585239}
 }
 \keyword{package}

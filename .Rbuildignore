@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^LICENSE\.md$
+^Meta$
+^\.Rproj\.user$
+^\.gitignore$
+^cran-comments\.md$
+^data-raw$
+^doc$
+^dpdscale\.Rproj$
+^paper-scripts$

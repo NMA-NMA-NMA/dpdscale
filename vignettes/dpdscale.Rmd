@@ -1,0 +1,198 @@
+---
+title: "The scale of the response in minimum DPD estimation with dpdscale"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{The scale of the response in minimum DPD estimation with dpdscale}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
+```
+
+```{r setup}
+library(dpdscale)
+```
+
+This vignette follows the examples of Martín (2026). The model is
+
+$$
+\log X_i = \boldsymbol{x}_i^{\top}\boldsymbol{\gamma} + \beta^{-1}\varepsilon_i,
+\qquad i = 1, \ldots, n,
+$$
+
+where $\varepsilon_i$ has a known density $g$, the type I extreme value density
+for the Weibull distribution, the normal density for the lognormal distribution
+and the logistic density for the log-logistic distribution. The vector
+$\boldsymbol{\gamma}$ contains the intercept and the slopes, and $\beta$ is the
+shape parameter of $X_i$. The model without explanatory variables is the single
+sample.
+
+The minimum density power divergence (DPD) estimators are not invariant under
+transformations of the response. The estimator in the scale $c$ is computed
+with the density function of $X_i^{c}$, with $c = 1$ for the original scale,
+and $c = 0$ denotes the logarithmic scale, $\log X_i$. In `mdpde()` the scale
+is the argument `scale` and the tuning parameter of the DPD is `lambda`, with
+`lambda = 0` for the maximum likelihood estimator.
+
+# Asymptotic efficiency
+
+For the single sample, the ratios between the asymptotic variances of the
+minimum DPD estimators and the ones of the maximum likelihood estimator depend
+on the scale $c$ and on the shape parameter $\beta$ only through $c/\beta$. On
+the logarithmic scale they do not depend on the parameters.
+
+```{r}
+## Weibull distribution, lambda = 0.5
+rbind("c = 0"            = dpd_efficiency("weibull", 0.5, ratio = 0),
+      "c = 1, beta = 0.8" = dpd_efficiency("weibull", 0.5, ratio = 1 / 0.8),
+      "c = 1, beta = 1.5" = dpd_efficiency("weibull", 0.5, ratio = 1 / 1.5))
+```
+
+On the logarithmic scale the asymptotic variance-covariance matrix of the
+estimator of the slopes is the one of the least squares estimator multiplied
+by $\kappa_g(\lambda)/\beta^{2}$, and the constant depends only on $g$ and
+$\lambda$.
+
+```{r}
+sapply(c(weibull = "weibull", lognormal = "lognormal", loglogistic = "loglogistic"),
+       kappa_g, lambda = c(0.2, 0.5))
+```
+
+# Influence function
+
+For the Weibull and log-logistic distributions the influence function of the
+estimator in a positive scale $c$ is bounded if and only if $\beta > c$. In the
+original scale it is therefore not bounded when the shape parameter is not
+larger than one. On the logarithmic scale it is bounded for every value of the
+shape parameter.
+
+```{r}
+if_bounded("weibull", shape = c(0.8, 1, 1.5), scale = 1)
+if_bounded("weibull", shape = c(0.8, 1, 1.5), scale = 0)
+```
+
+The figure shows the influence function of the estimator of the shape
+parameter for $\beta = 0.8$ and $\lambda = 0.5$.
+
+```{r, fig.cap = "Influence function of the estimator of the shape parameter of the Weibull distribution, beta = 0.8, lambda = 0.5."}
+x <- 10^seq(-8, 2, length.out = 300)
+if0 <- influence_function(x, "weibull", shape = 0.8, lambda = 0.5, scale = 0)[, "shape"]
+if1 <- influence_function(x, "weibull", shape = 0.8, lambda = 0.5, scale = 1)[, "shape"]
+plot(x, if1, type = "l", log = "x", lty = 4, lwd = 2, ylim = c(-8, 3),
+     xlab = "x", ylab = "Influence function")
+lines(x, if0, lwd = 2)
+abline(h = 0, col = "grey")
+legend("bottomright", c("Logarithmic scale, c = 0", "Original scale, c = 1"),
+       lty = c(1, 4), lwd = 2, bty = "n")
+```
+
+# Insulating fluid data
+
+The data of Nelson (1990) are the times to breakdown, in minutes, of 76
+specimens of an insulating fluid tested at seven voltages. The model is the
+Weibull distribution with the inverse power law, that is, the logarithm of the
+voltage as explanatory variable.
+
+```{r}
+fit0 <- mdpde(time ~ log(voltage), data = fluid, family = "weibull", lambda = 0.5)
+summary(fit0)
+```
+
+On the logarithmic scale the estimator is computed by a scoring algorithm with
+explicit steps. In the original scale the objective function is minimized.
+
+```{r}
+fit1 <- mdpde(time ~ log(voltage), data = fluid, family = "weibull", lambda = 0.5,
+              scale = 1)
+summary(fit1)
+```
+
+The exponential distribution, $\beta = 1$, is the classical hypothesis for these
+data. The two scales lead to different conclusions.
+
+```{r}
+wald_shape(fit0, beta0 = 1)
+wald_shape(fit1, beta0 = 1)
+```
+
+Since the estimate of the shape parameter is smaller than one, the original
+scale is in the case in which its influence function is not bounded. The
+weights of the observations in the estimating equations show where the
+difference comes from. In the original scale they decrease with the time to
+breakdown, while on the logarithmic scale they depend only on the residual.
+
+```{r, fig.cap = "Relative weights of the observations, lambda = 0.5."}
+op <- par(mfrow = c(1, 2))
+plot(fluid$time, weights(fit1), log = "x", ylim = c(0, 1),
+     xlab = "Time to breakdown (minutes)", ylab = "Relative weight",
+     main = "Original scale, c = 1")
+plot(fluid$time, weights(fit0), log = "x", ylim = c(0, 1),
+     xlab = "Time to breakdown (minutes)", ylab = "Relative weight",
+     main = "Logarithmic scale, c = 0")
+par(op)
+```
+
+The estimated median time to breakdown at 20 kV is an extrapolation.
+
+```{r}
+new <- data.frame(voltage = 20)
+c("c = 0" = predict(fit0, new, type = "quantile"),
+  "c = 1" = predict(fit1, new, type = "quantile"))
+```
+
+# Fracture stress data
+
+In the data of Green (1984) the shape parameter is about 10, so that $c/\beta$
+is about $0.1$ in the original scale and the two scales give almost the same
+estimates.
+
+```{r}
+g0 <- mdpde(stress ~ log(rate), data = tungsten, family = "weibull", lambda = 0.5)
+g1 <- mdpde(stress ~ log(rate), data = tungsten, family = "weibull", lambda = 0.5,
+            scale = 1)
+rbind("c = 0" = coef(g0), "c = 1" = coef(g1))
+wald_test(g0)
+```
+
+# Monthly rainfall
+
+The data set `rainfall` contains the monthly rainfall of the meteorological
+subdivisions of India. In Jammu and Kashmir in December a few observations are
+very close to zero, and the two scales move the estimate of the Weibull shape
+parameter in opposite directions with respect to the maximum likelihood
+estimator.
+
+```{r}
+jk <- subset(jkrain, rainfall > 0)
+sapply(list(MLE = c(0, 0), "c = 1" = c(0.5, 1), "c = 0" = c(0.5, 0)), function(s)
+  mdpde(rainfall ~ 1, data = jk, family = "weibull", lambda = s[1], scale = s[2])$shape)
+```
+
+A trend in the year is a regression on the year, here centred and measured in
+decades, and the absence of trend is tested with the Wald-type test of the
+slope.
+
+```{r}
+d <- subset(rainfall, SUBDIVISION == "ARUNACHAL PRADESH" & YEAR >= 1951 &
+              YEAR <= 2014 & !is.na(JUL) & JUL > 0)
+d$decade <- (d$YEAR - mean(d$YEAR)) / 10
+t0 <- mdpde(JUL ~ decade, data = d, family = "weibull", lambda = 0)
+t5 <- mdpde(JUL ~ decade, data = d, family = "weibull", lambda = 0.5)
+rbind(MLE = c(coef(t0), p.value = wald_test(t0)$p.value),
+      "lambda = 0.5" = c(coef(t5), p.value = wald_test(t5)$p.value))
+```
+
+# References
+
+Green, P. J. (1984). Iteratively reweighted least squares for maximum likelihood
+estimation, and some robust and resistant alternatives. *Journal of the Royal
+Statistical Society, Series B*, 46, 149--192.
+
+Martín, N. (2026). The scale of the response in minimum density power divergence
+estimation for log-location-scale regression models. Preprint, Zenodo.
+https://doi.org/10.5281/zenodo.24585240
+
+Nelson, W. (1990). *Accelerated Testing: Statistical Models, Test Plans and Data
+Analyses*. Wiley, New York.

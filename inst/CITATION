@@ -1,0 +1,12 @@
+citHeader("To cite the package dpdscale in publications, please use:")
+
+bibentry(
+  bibtype = "Unpublished",
+  key     = "martin2026scale",
+  title   = "The scale of the response in minimum density power divergence estimation for log-location-scale regression models",
+  author  = person("Nirian", "Mart\u00edn"),
+  year    = "2026",
+  note    = "Preprint, Zenodo",
+  doi     = "10.5281/zenodo.24585240",
+  url     = "https://doi.org/10.5281/zenodo.24585240"
+)

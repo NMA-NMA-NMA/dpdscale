@@ -8,6 +8,8 @@
 0 errors | 0 warnings | 1 note
 
 * This is a new release.
+* Possibly misspelled words in DESCRIPTION: DPD. It is the acronym of
+  density power divergence, which is spelled out in the Description field.
 
 ## Additional comments
 

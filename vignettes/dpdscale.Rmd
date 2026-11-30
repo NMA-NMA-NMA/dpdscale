@@ -192,7 +192,7 @@ Statistical Society, Series B*, 46, 149--192.
 
 Martín, N. (2026). The scale of the response in minimum density power divergence
 estimation for log-location-scale regression models. Preprint, Zenodo.
-https://doi.org/10.5281/zenodo.XXXXXXXX
+https://doi.org/10.5281/zenodo.NNNNNNNN
 
 Nelson, W. (1990). *Accelerated Testing: Statistical Models, Test Plans and Data
 Analyses*. Wiley, New York.

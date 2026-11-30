@@ -129,7 +129,7 @@ parameter, in the order of \code{vcov}.
 \references{
 Martín, N. (2026). The scale of the response in minimum density power
 divergence estimation for log-location-scale regression models. Preprint,
-Zenodo. \doi{10.5281/zenodo.XXXXXXXX}
+Zenodo. \doi{10.5281/zenodo.NNNNNNNN}
 }
 \seealso{
 \code{\link{wald_test}}, \code{\link{wald_shape}}, \code{\link{dpd_constants}}.

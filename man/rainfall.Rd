@@ -30,9 +30,9 @@ repository of the package, can use this data set instead of reading the file.
 \source{
 India Meteorological Department, Ministry of Earth Sciences. Sub Divisional
 Monthly Rainfall from 1901 to 2017. Open Government Data Platform India,
-\url{https://www.data.gov.in/resource/sub-divisional-monthly-rainfall-1901-2017}.
+\verb{https://www.data.gov.in/resource/sub-divisional-monthly-rainfall-1901-2017}.
 Published under the Government Open Data License - India,
-\url{https://data.gov.in/government-open-data-license-india}.
+\verb{https://data.gov.in/government-open-data-license-india}.
 
 The values are the ones of the copy of that resource used in the article.
 }

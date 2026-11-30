@@ -17,7 +17,7 @@ A data frame with 63 observations and the variable
 }
 \source{
 India Meteorological Department, Sub Divisional Monthly Rainfall from 1901
-to 2017, Open Government Data Platform India, \url{https://www.data.gov.in}.
+to 2017, Open Government Data Platform India, \verb{https://www.data.gov.in}.
 }
 \examples{
 pos <- subset(jkrain, rainfall > 0)

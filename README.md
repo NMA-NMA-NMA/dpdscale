@@ -71,7 +71,7 @@ objective function is minimized from several starting points. The vignette,
 ## Scripts of the article
 
 The scripts which produced the numerical results of the article are in the
-folder [`paper-scripts`](paper-scripts) of this repository, with a table which
+folder [`paper-scripts`](https://github.com/NMA-NMA-NMA/dpdscale/tree/master/paper-scripts) of this repository, with a table which
 relates each script to the results, and the files which they wrote are in
 `paper-scripts/results`. They are not part of the installed package.
 

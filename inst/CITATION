@@ -7,6 +7,6 @@ bibentry(
   author  = person("Nirian", "Mart\u00edn"),
   year    = "2026",
   note    = "Preprint, Zenodo",
-  doi     = "10.5281/zenodo.24585240",
-  url     = "https://doi.org/10.5281/zenodo.24585240"
+  doi     = "10.5281/zenodo.XXXXXXXX",
+  url     = "https://doi.org/10.5281/zenodo.XXXXXXXX"
 )

@@ -41,7 +41,7 @@ and \code{if_bounded} returns \code{NA}.
 \references{
 Martín, N. (2026). The scale of the response in minimum density power
 divergence estimation for log-location-scale regression models. Preprint,
-Zenodo. \doi{10.5281/zenodo.24585240}
+Zenodo. \doi{10.5281/zenodo.XXXXXXXX}
 }
 \examples{
 x <- 10^c(-8, -4, -2, 0, 2)

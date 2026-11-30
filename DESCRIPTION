@@ -13,9 +13,9 @@ Description: Minimum density power divergence (DPD) estimators for the
     with explicit steps. The package also provides the constants of the
     asymptotic distribution, the asymptotic efficiencies, the influence
     function of the single sample, Wald-type tests and the data sets of
-    Martin (2026) <doi:10.5281/zenodo.24585240>.
+    Martin (2026) <doi:10.5281/zenodo.XXXXXXXX>.
 License: GPL (>= 3)
-URL: https://github.com/NMA-NMA-NMA/dpdscale, https://doi.org/10.5281/zenodo.24585240
+URL: https://github.com/NMA-NMA-NMA/dpdscale, https://doi.org/10.5281/zenodo.XXXXXXXX
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 3.5.0)

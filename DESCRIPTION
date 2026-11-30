@@ -24,3 +24,4 @@ Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 BugReports: https://github.com/NMA-NMA-NMA/dpdscale/issues
+Language: en-GB

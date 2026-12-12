@@ -4,7 +4,7 @@ These are the R scripts which produced the numerical results of
 
 > Martín, N. (2026). The scale of the response in minimum density power
 > divergence estimation for log-location-scale regression models.
-> https://doi.org/10.5281/zenodo.24585240
+> https://doi.org/10.5281/zenodo.25112911
 
 They are the original scripts, unchanged except for the paths of the data
 files, and they do not use the functions of the package. They are kept in the

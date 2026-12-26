@@ -1,7 +1,7 @@
 Package: dpdscale
 Type: Package
 Title: Minimum DPD Estimation for Log-Location-Scale Regression Models
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person("Nirian", "Mart\u00edn", email = "nimartin@ucm.es",
     role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4766-1909"))
 Description: Minimum density power divergence (DPD) estimators for the

@@ -1,22 +1,23 @@
 ## Test environments
 
-* Local Windows 11 x64, R 4.6.1
+* Local Windows 11 x64, R 4.5.2
 * win-builder, R-devel
+* GitHub Actions: Windows, macOS and Ubuntu (R release, R-devel, R oldrel)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes
 
-* This is a new release.
-* Possibly misspelled words in DESCRIPTION: DPD. It is the acronym of
-  density power divergence, which is spelled out in the Description field.
+## Changes in this version
+
+* The DOI of the preprint cited in the DESCRIPTION, the CITATION file, the
+  help pages and the vignette has been updated, as the previous one no
+  longer resolves.
+* As requested in the review of version 0.1.0, the graphical parameters
+  changed in the vignette are restored with `oldpar <- par(...)` and
+  `par(oldpar)`.
 
 ## Additional comments
 
-The data set `rainfall` is published by the India Meteorological Department
-in the Open Government Data Platform India (data.gov.in), under the
-Government Open Data License - India, which allows its redistribution with
-attribution. The site has been unavailable for several days, so the URLs of
-the resource and of the licence are given as text in the help pages instead
-of as links, to avoid failures of the URL checks. They will be restored as
-links when the site is available again.
+The URLs of the data set `rainfall` are still given as text in the help
+pages, as data.gov.in is not always reachable from the URL checks.

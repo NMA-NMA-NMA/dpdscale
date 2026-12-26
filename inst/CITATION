@@ -10,3 +10,13 @@ bibentry(
   doi     = "10.5281/zenodo.25112911",
   url     = "https://doi.org/10.5281/zenodo.25112911"
 )
+
+bibentry(
+  bibtype = "Manual",
+  key     = "dpdscale",
+  title   = "{dpdscale}: Minimum {DPD} Estimation for Log-Location-Scale Regression Models",
+  author  = person("Nirian", "Mart\u00edn"),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://CRAN.R-project.org/package=dpdscale"
+)

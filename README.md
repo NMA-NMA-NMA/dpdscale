@@ -1,5 +1,9 @@
 # dpdscale
 
+[![CRAN status](https://www.r-pkg.org/badges/version/dpdscale)](https://CRAN.R-project.org/package=dpdscale)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/dpdscale)](https://CRAN.R-project.org/package=dpdscale)
+[![R-CMD-check](https://github.com/NMA-NMA-NMA/dpdscale/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/NMA-NMA-NMA/dpdscale/actions/workflows/R-CMD-check.yaml)
+
 Minimum density power divergence (DPD) estimators for the regression models in
 which the logarithm of a positive response follows a location-scale
 distribution with a common and unknown shape parameter (Weibull, lognormal and
@@ -14,7 +18,13 @@ The package accompanies
 
 ## Installation
 
-From GitHub, with the vignette,
+From CRAN,
+
+```r
+install.packages("dpdscale")
+```
+
+and the development version from GitHub, with the vignette,
 
 ```r
 # install.packages("remotes")

@@ -124,14 +124,14 @@ difference comes from. In the original scale they decrease with the time to
 breakdown, while on the logarithmic scale they depend only on the residual.
 
 ```{r, fig.cap = "Relative weights of the observations, lambda = 0.5."}
-op <- par(mfrow = c(1, 2))
+oldpar <- par(mfrow = c(1, 2))
 plot(fluid$time, weights(fit1), log = "x", ylim = c(0, 1),
      xlab = "Time to breakdown (minutes)", ylab = "Relative weight",
      main = "Original scale, c = 1")
 plot(fluid$time, weights(fit0), log = "x", ylim = c(0, 1),
      xlab = "Time to breakdown (minutes)", ylab = "Relative weight",
      main = "Logarithmic scale, c = 0")
-par(op)
+par(oldpar)
 ```
 
 The estimated median time to breakdown at 20 kV is an extrapolation.

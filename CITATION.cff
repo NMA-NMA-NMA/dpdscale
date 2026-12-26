@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "To cite dpdscale or the methods it implements, please use the preferred citation."
+type: software
+title: "dpdscale: Minimum DPD Estimation for Log-Location-Scale Regression Models"
+authors:
+  - family-names: "Martín"
+    given-names: "Nirian"
+    orcid: "https://orcid.org/0000-0003-4766-1909"
+repository-code: "https://github.com/NMA-NMA-NMA/dpdscale"
+url: "https://nma-nma-nma.github.io/dpdscale/"
+license: GPL-3.0-or-later
+preferred-citation:
+  type: generic
+  title: "The scale of the response in minimum density power divergence estimation for log-location-scale regression models"
+  authors:
+    - family-names: "Martín"
+      given-names: "Nirian"
+      orcid: "https://orcid.org/0000-0003-4766-1909"
+  year: 2026
+  doi: "10.5281/zenodo.25112911"
+  url: "https://doi.org/10.5281/zenodo.25112911"
+  notes: "Preprint, Zenodo"

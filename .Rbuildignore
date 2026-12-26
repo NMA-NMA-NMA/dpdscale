@@ -10,3 +10,5 @@
 ^paper-scripts$
 ^CRAN-SUBMISSION$
 ^\.github$
+^docs$
+^CITATION\.cff$
